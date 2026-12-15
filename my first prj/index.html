@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesav Sharma | Developer Portfolio</title>
+
+<style>
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b16;
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+:root {
+    --blue: #00c8ff;
+    --purple: #8b5cf6;
+    --card: #111827;
+}
+
+/* NAVBAR */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(8,11,22,0.95);
+    padding: 18px 8%;
+    z-index: 100;
+    border-bottom: 1px solid #222;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 10% 60px;
+    background:
+    radial-gradient(circle at 80% 30%, #18265c 0%, transparent 35%);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.welcome {
+    color: var(--blue);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 25px #00c8ff55;
+}
+
+/* SECTIONS */
+.section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 38px;
+    margin-bottom: 30px;
+}
+
+.section h2 span {
+    color: var(--blue);
+}
+
+.section p {
+    color: #aaa;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* SKILLS */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.skill {
+    background: var(--card);
+    border: 1px solid #26334a;
+    padding: 20px 35px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    border-color: var(--blue);
+    transform: translateY(-6px);
+}
+
+/* PROJECTS */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid #26334a;
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.project-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    margin-bottom: 15px;
+}
+
+/* CONTACT */
+.contact-box {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.contact-box a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #222;
+    color: #888;
+}
+
+/* MOBILE MENU */
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        background: #111827;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav>
+    <h2 class="logo">KESAV<span>.</span></h2>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="hero-content">
+
+    <div class="welcome">WELCOME TO MY PORTFOLIO</div>
+
+    <h1>Hi, I'm <span>Kesav Sharma</span></h1>
+
+    <h2>I'm a Web Developer</h2>
+
+    <p>
+        B.Tech Information Technology student.
+        Passionate about programming, web development,
+        creative ideas and building digital experiences.
+    </p>
+
+    <a href="#projects" class="btn">Explore My Work</a>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <h2>About <span>Me</span></h2>
+
+    <p>
+        Hello! I'm Kesav Sharma, an Information Technology student.
+        I enjoy learning new technologies and creating websites
+        using HTML, CSS, JavaScript and programming languages.
+        My goal is to become a skilled software developer.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+    <h2>My <span>Skills</span></h2>
+
+    <div class="skills-container">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Java</div>
+        <div class="skill">Python</div>
+        <div class="skill">C Programming</div>
+        <div class="skill">Git & GitHub</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <h2>My <span>Projects</span></h2>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>My personal portfolio built using HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Disaster Relief System</h3>
+            <p>A concept for connecting victims, volunteers and relief teams.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Water Management App</h3>
+            <p>A smart application concept for managing water resources.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <h2>Contact <span>Me</span></h2>
+
+    <div class="contact-box">
+        <p>Interested in working together or discussing projects?</p>
+        <br>
+        <p>Email: <a href="mailto:yourmail@example.com">yourmail@example.com</a></p>
+        <br>
+        <p>GitHub: <a href="https://github.com/">Visit GitHub</a></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kesav Sharma. All Rights Reserved.</p>
+</footer>
+
+<script>
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+// WELCOME MESSAGE
+console.log("Welcome to Kesav's Portfolio!");
+</script>
+
+</body>
+</html>
